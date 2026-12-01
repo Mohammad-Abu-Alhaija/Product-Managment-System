@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./CSS/all.min.css" />
+    <link rel="stylesheet" href="./CSS/bootstrap.min.css" />
+    <link rel="stylesheet" href="./CSS/media.css" />
+    <link rel="stylesheet" href="./CSS/style.css" />
+    <title>Session (2)</title>
+  </head>
+  <body>
+    <div class="w-75 mx-auto">
+      <h1 class="fw-bolder my-5 text-center">Product Managment System</h1>
+      <!-- Product name -->
+      <div class="form-floating mb-3">
+        <input
+          type="text"
+          class="form-control"
+          id="productName"
+          placeholder="Enter product name"
+          oninput="productNameValidation()"
+        />
+        <label for="productName">Product name</label>
+        <p id="validationMsg" class="alert alert-warning d-none">
+          Product name must start with capital letter and with a maximum 10
+          caharacters .
+        </p>
+        <p id="requiredMsg" class="alert alert-info d-none">
+          Product name is required .
+        </p>
+      </div>
+      <!-- Product price -->
+      <div class="form-floating mb-3">
+        <input
+          type="number"
+          class="form-control"
+          id="productPrice"
+          placeholder="Enter product price"
+          oninput="productPriceRangeValidation()"
+        />
+        <label for="productPrice">Product price</label>
+        <p id="priceRange" class="alert alert-warning d-none">
+          Prodcut price must be between 500JD - 1000JD
+        </p>
+        <p id="priceRequiredMsg" class="alert alert-info d-none">
+          Product price is required .
+        </p>
+      </div>
+      <!-- Product category -->
+      <div class="form-floating mb-3">
+        <input
+          type="text"
+          class="form-control"
+          id="productCategory"
+          placeholder="Enter product category"
+          list="catList"
+          oninput="productCategoryValidation()"
+        />
+        <datalist id="catList">
+          <option>Phone</option>
+          <option>Tv</option>
+          <option>Electronics</option>
+          <option>Tablets</option>
+        </datalist>
+        <label for="productCategory">Product category</label>
+        <p id="categoryValidation" class="alert alert-warning d-none">
+          Product category must be Phone or Tv or Electronics or Tablets
+        </p>
+        <p id="categoryRequiredMsg" class="alert alert-info d-none">
+          Product category is required .
+        </p>
+      </div>
+      <!-- Product description -->
+      <div class="form-floating mb-3">
+        <textarea
+          class="form-control"
+          id="productDescription"
+          placeholder="Enter product description"
+          oninput="productDescriptionLengthValidation()"
+        ></textarea>
+        <label for="productDescription">Product description</label>
+        <p id="descriptionValidation" class="alert alert-warning d-none">
+          Product description length must be between 5 and 25 caharacters and
+          current description length <span id="currentLengthDescription"></span>
+        </p>
+        <p id="requiredDescriptionMsg" class="alert alert-info d-none">
+          Description of product is required
+        </p>
+      </div>
+      <!-- Product file -->
+      <div class="form-floating mb-3">
+        <input
+          type="file"
+          class="form-control"
+          id="productFile"
+          placeholder="Enter product image"
+        />
+        <label for="productFile">Product file</label>
+      </div>
+      <button
+        id="addBtn"
+        onclick="addProduct()"
+        class="btn btn-dark px-2 py-2 my-3"
+      >
+        Add product
+      </button>
+      <button
+        id="updateBtn"
+        onclick="updateProduct()"
+        class="btn d-none btn-outline-dark px-2 py-2 my-3"
+      >
+        Update product
+      </button>
+    </div>
+
+    <div class="container">
+      <h4 class="text-center fw-bold my-5">Search Products</h4>
+      <div class="form-floating mb-3">
+        <input
+          type="text"
+          class="form-control"
+          id="productSearch"
+          placeholder="Search"
+          oninput="searchAllProducts()"
+        />
+        <label for="productSearch"
+          >Search on product name or price or category or description</label
+        >
+      </div>
+      <h2 class="text-center fw-bold my-5">Available Products</h2>
+      <table class="table my-3">
+        <thead class="table-dark">
+          <th>ID</th>
+          <th>Product Image</th>
+          <th>Product Name</th>
+          <th>Product Price</th>
+          <th>Product Category</th>
+          <th>Product Description</th>
+          <th>Actions</th>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <script src="./JS/bootstrap.bundle.min.js"></script>
+    <script src="./JS/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+/* General rules .*/
+* {
+  box-sizing: border-box;
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+html {
+  direction: ltr;
+}
+body {
+  height: 100vh;
+}
+/*------------------------------------------------------------------*/
+.form-control {
+  border: none;
+  border-bottom: 2px solid rgb(160, 160, 160);
+  border-radius: 0;
+}
+.form-control:focus {
+  box-shadow: none;
+  border-bottom: 2px solid rgb(5, 5, 167);
+}
+table tr td img {
+  width: 100px;
+  height: 80px;
+  object-fit: cover;
+}
+i,
+img {
+  cursor: pointer;
+}
+td {
+  vertical-align: middle;
+}
